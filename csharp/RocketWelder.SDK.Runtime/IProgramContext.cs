@@ -80,6 +80,22 @@ public interface IProgramContext
     string? ProgramDirectory => null;
 
     /// <summary>
+    /// Absolute path to the station's recordings folder (the host's <c>RecordingsPath</c> setting, where the station
+    /// keeps its video recordings), or <c>null</c> when the host has none configured. A program writes files it
+    /// captures there, e.g. a camera frame and the arm pose it was taken at:
+    /// <code>
+    /// var pose = robot.GetActualPose();
+    /// using (var frame = ctx.GetRequiredDevice&lt;ICamera&gt;().TryGetImage()) frame?.Mat.Save(Path.Combine(ctx.RecordingsDirectory!, "shot_001.jpg"));
+    /// File.WriteAllText(Path.Combine(ctx.RecordingsDirectory!, "shot_001.json"), pose.ToString());
+    /// </code>
+    /// </summary>
+    /// <remarks>
+    /// Default interface implementation returns <c>null</c> so that implementations authored before this member was
+    /// introduced remain source-compatible. Hosts with a recordings folder override this.
+    /// </remarks>
+    string? RecordingsDirectory => null;
+
+    /// <summary>
     /// Gets a registered device by type and optional name.
     /// Returns null if device not found.
     /// </summary>
