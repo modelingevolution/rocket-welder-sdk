@@ -46,8 +46,9 @@ public interface IProgramContext
     IActionsStore Actions { get; }
 
     /// <summary>
-    /// True when running in test/dry-run mode.
-    /// Programs should log intended actions instead of executing them.
+    /// True when the program runs as a dry run.
+    /// Dry run: the arm, the rotary table and the track move. The welding machine stays off: no arc, no gas.
+    /// The program's moves are carried out; only the welding machine is replaced.
     /// </summary>
     bool IsDryRun { get; }
 
