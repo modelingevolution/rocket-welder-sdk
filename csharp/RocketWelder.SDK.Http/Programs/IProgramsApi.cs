@@ -23,7 +23,8 @@ public interface IProgramsApi
     /// <c>POST /api/programs/{programId}/run</c> — request execution. Returns when
     /// the command has been accepted; poll <see cref="GetStatusAsync"/> for progress.
     /// </summary>
-    /// <param name="dryRun">When true, <c>IProgram.ExecuteAsync</c> runs with <c>ctx.IsDryRun = true</c> (no physical actuation).</param>
+    /// <param name="dryRun">When true, <c>IProgram.ExecuteAsync</c> runs with <c>ctx.IsDryRun = true</c>.
+    /// Dry run: the arm, the rotary table and the track move. The welding machine stays off: no arc, no gas.</param>
     Task<RunResult> RunAsync(Guid programId, bool dryRun, CancellationToken ct = default);
 
     /// <summary><c>POST /api/programs/{programId}/cancel</c> — abort a running execution.</summary>
